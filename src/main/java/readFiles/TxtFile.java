@@ -10,22 +10,23 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FileWithoutExtParser implements FileParser {
+public class TxtFile implements SourceOrder {
+
     private Path file;
 
-    public FileWithoutExtParser(Path file) {
+    public TxtFile(Path file) {
         this.file = file;
     }
 
     @Override
-    public List<Order> parseFile() {
+    public List<Order> readFileOrder() {
         List<Order> result = new ArrayList<>();
         try {
             for (String line : Files.readAllLines(file)) {
                 if (line.isBlank()) {
                     continue;
                 }
-                String[] p = line.split("#");
+                String[] p = line.split("\\|");
                 result.add(new Order(
                         LocalDateTime.parse(p[0].trim()),
                         p[1].trim(),

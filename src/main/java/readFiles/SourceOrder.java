@@ -4,6 +4,6 @@ import model.Order;
 
 import java.util.List;
 
-public interface FileParser {
-    List<Order> parseFile();
+public interface SourceOrder {
+    List<Order> readFileOrder();
 }
