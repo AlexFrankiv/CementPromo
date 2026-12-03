@@ -32,9 +32,8 @@ public class FileWithoutExt implements SourceOrder {
                         new BigDecimal(p[2].trim())));
             }
         } catch (IOException e) {
-            throw new IllegalArgumentException("Файл " +file + " не найден");
+            throw new IllegalArgumentException("Файл " + file + " не найден");
         }
-        System.out.println(result);
         return result;
     }
 }
