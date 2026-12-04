@@ -1,4 +1,4 @@
-package readFiles;
+package adapter;
 
 import model.Order;
 
